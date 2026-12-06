@@ -19,10 +19,6 @@
 
 Clicking the clock in the macOS menu bar opens Notification Center — not a calendar. If you want to glance at a date, you reach for your phone. **Fasti** fixes that: it lives in your menu bar as a date/time text, and one click drops down a compact month calendar with your events — right where you're already looking.
 
-<p align="center">
-  <img src="docs/menubar.png" alt="Fasti in the menu bar">
-</p>
-
 ## Features
 
 - **Month view in one click** — compact popover anchored to the menu bar, current day highlighted
@@ -32,12 +28,6 @@ Clicking the clock in the macOS menu bar opens Notification Center — not a cal
 - **Month navigation** — arrows and a `Today` button
 - **Menu-bar friendly** — monospaced digits, no Dock icon, remembers its position (`⌘`-drag it anywhere, it stays there across restarts)
 - **Zero dependencies** — pure Swift 6, SwiftUI + AppKit + EventKit, builds with Command Line Tools only (no Xcode required)
-
-<p align="center">
-  <img src="docs/popover.png" width="300" alt="Month view">
-  &nbsp;&nbsp;
-  <img src="docs/events.png" width="260" alt="Day events">
-</p>
 
 ## Install (release)
 
