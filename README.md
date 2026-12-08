@@ -31,13 +31,13 @@ Clicking the clock in the macOS menu bar opens Notification Center — not a cal
 
 ## Install (release)
 
-1. Download `Fasti-1.0.0-macOS-arm64.zip` from [Releases](../../releases) and unzip it.
+1. Download the [Fasti 1.0.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.0.0/fasti-1.0.0-macOS-arm64.zip) and unzip it. The release build requires an Apple Silicon Mac running macOS 14 or later.
 2. Move `MenuBarCalendar.app` to `/Applications` (or `~/Applications`).
-3. **First launch:** the app is ad-hoc signed, so Gatekeeper will warn you. Right-click the app → **Open** → **Open**. (Or run `xattr -dr com.apple.quarantine /Applications/MenuBarCalendar.app`.)
-4. On first run macOS asks for **Calendar access** — approve it, otherwise the events section stays empty.
-5. *(Optional)* Autostart: **System Settings → General → Login Items → +** → add `MenuBarCalendar.app`.
+3. The app is ad-hoc signed and not notarized. If Gatekeeper shows an alert on first launch, see [Apple’s guidance for opening apps safely](https://support.apple.com/en-us/102445).
+4. Allow Calendar access to view and add events. The month grid works without it.
+5. (Optional) To start Fasti at login, add `MenuBarCalendar.app` in System Settings → General → Login Items.
 
-> The release build is Apple Silicon (arm64). On Intel, build from source — it takes a minute (see below).
+> On Intel, [build from source](#build-from-source).
 
 ## Usage
 
