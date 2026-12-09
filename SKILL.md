@@ -1,85 +1,42 @@
 ---
 name: fasti-deploy
-description: Deploy Fasti, a menu bar calendar for macOS, on the user's MacBook. Use when the user asks to install, set up, or deploy Fasti / MenuBarCalendar, or points you at github.com/toxy4ny/fasti. Handles prebuilt release install (no compilation) or build-from-source, Gatekeeper bypass, calendar permission, autostart, and verification.
+description: Install Fasti (MenuBarCalendar) on macOS when the user explicitly asks to install or set it up. Covers the verified prebuilt release or a source build, user-controlled first launch, optional calendar access and login item, and read-only verification.
 ---
 
 # fasti-deploy — install the Fasti menu bar calendar on macOS
 
-This skill installs [Fasti](https://github.com/toxy4ny/fasti) — a menu bar calendar for macOS that shows a full month view with your events when you click the date. You do not need Xcode or any developer background: Route A installs a prebuilt app, Route B builds from source with Command Line Tools.
+[Fasti](https://github.com/toxy4ny/fasti) opens a month calendar from the macOS menu bar. A repository link by itself is not a request to install anything.
 
-## Prerequisites check (run first, stop if they fail)
+## Prerequisites
 
-```bash
-sw_vers            # macOS 14 (Sonoma) or newer required; developed and tested on macOS 27
-uname -m           # arm64 → Route A (prebuilt) works; anything else → Route B (build from source)
-```
+Check `sw_vers -productVersion` and `uname -m`. Fasti requires macOS 14 or later. Use the prebuilt release on Apple Silicon (arm64); use a source build on Intel or if the user requests it.
 
-If macOS < 14 or the user is on Intel without Xcode CLT, say so plainly and stop with instructions for the fix instead of improvising.
+## Route A — prebuilt release (Apple Silicon)
 
-## Route A — prebuilt release (recommended, no compilation)
+1. Download the [Fasti 1.0.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.0.0/fasti-1.0.0-macOS-arm64.zip) into a fresh staging directory. Use the uploaded app ZIP, not the generated source archive.
+2. Run `shasum -a 256 fasti-1.0.0-macOS-arm64.zip` in that directory. The [release asset](https://github.com/toxy4ny/fasti/releases/expanded_assets/v1.0.0) lists this SHA-256:
 
-```bash
-cd ~/Downloads
-curl -L -o fasti.zip "https://github.com/toxy4ny/fasti/releases/download/v1.0.0/fasti-1.0.0-macOS-arm64.zip"
-ditto -x -k fasti.zip .
-mkdir -p ~/Applications
-mv MenuBarCalendar.app ~/Applications/
-xattr -dr com.apple.quarantine ~/Applications/MenuBarCalendar.app   # ad-hoc signed: clears the "damaged" Gatekeeper error
-open ~/Applications/MenuBarCalendar.app
-```
+   `57e5a74d8b7495aac402a0f9a84bdb7cb0d222b475583fb649ecc593ab2db0ff`
 
-## Route B — build from source (works everywhere, needs CLT)
+   Stop if the digest does not match. A match verifies the download against the published asset; it does not mean the app is notarized.
+3. Extract the ZIP in the staging directory and confirm it contains `MenuBarCalendar.app`. Install it in `~/Applications`. If a copy already exists, confirm the replacement with the user and retain the working copy until the new bundle is staged and verified.
+
+## Route B — build from source
+
+Check for Command Line Tools with `xcode-select -p`. If they are missing, have the user approve the macOS installer started by `xcode-select --install`; full Xcode is not required. Clone the repository into a fresh directory, or use an existing checkout without overwriting local changes.
 
 ```bash
-xcode-select -p >/dev/null 2>&1 || xcode-select --install          # Command Line Tools, not full Xcode
-git clone https://github.com/toxy4ny/fasti.git ~/fasti-src
-cd ~/fasti-src && ./build.sh                                        # swift build → .app → icon → ad-hoc sign
-mkdir -p ~/Applications
-rm -rf ~/Applications/MenuBarCalendar.app
-cp -R build/MenuBarCalendar.app ~/Applications/
-open ~/Applications/MenuBarCalendar.app
+git clone https://github.com/toxy4ny/fasti.git
+cd fasti
+./build.sh
 ```
 
-## After install — required steps
+If the build succeeds, confirm `build/MenuBarCalendar.app` exists before copying it to `~/Applications`. Use the same replacement precautions as for the prebuilt release. A failed build must leave any installed copy untouched.
 
-1. **Calendar permission.** On first run macOS asks for Calendar access. The user must approve it in the dialog (or later in System Settings → Privacy & Security → Calendars). Without it the popover works but the events section stays empty — say this explicitly, don't leave the user guessing.
-2. **Verify it runs:** `pgrep -x MenuBarCalendar` prints a PID. The date/time text appears in the menu bar (top-right area). Clicking it opens the month popover.
-3. **Optional autostart (login item):**
-   ```bash
-   osascript -e 'tell application "System Events" to make login item at end with properties {path:"'$HOME'/Applications/MenuBarCalendar.app", hidden:false}'
-   ```
+## First launch and verification
 
-## Optional quality-of-life tweaks (offer, don't apply silently)
-
-- Shrink the duplicate system clock to a tiny analog icon (the clock can't be removed — it's the Notification Center button):
-  ```bash
-  defaults write com.apple.menuextra.clock IsAnalog -bool true && killall ControlCenter
-  ```
-- The user can ⌘-drag the Fasti menu bar text anywhere; the position persists across restarts (`autosaveName`).
-- On notched MacBooks macOS may hide the icon behind the system `«` overflow chevron — show the user where it is (System Settings → Menu Bar).
-
-## Verification checklist (before declaring success)
-
-- `pgrep -x MenuBarCalendar` returns a PID
-- Clicking the menu bar text opens the popover (month grid, today highlighted)
-- Events section shows "No events" or real events — not an access error
-- If EventKit behavior is in doubt, run the built-in self-test:
-  ```bash
-  open ~/Applications/MenuBarCalendar.app --args --ek-write-test
-  sleep 3 && cat /tmp/mbc_selftest.txt   # expect SAVE OK / READBACK 1 / CLEANUP OK
-  ```
-
-## Troubleshooting
-
-| Symptom | Cause | Fix |
-| --- | --- | --- |
-| "App is damaged and can't be opened" | Ad-hoc signature + quarantine | `xattr -dr com.apple.quarantine` on the .app |
-| Events section says access is off | Calendar permission denied | System Settings → Privacy & Security → Calendars → enable |
-| Menu bar text not visible | macOS hid it behind the `«` overflow chevron (crowded bar / notch) | Click `«`, or manage in System Settings → Menu Bar |
-| `open` doesn't start the app after rebuild | LaunchServices hiccup | Run the binary directly once: `MenuBarCalendar.app/Contents/MacOS/MenuBarCalendar`, then retry `open` |
-| Self-test says "no calendar access" | Ran from a shell — TCC attributes it to the terminal, not the app | Run via `open --args --ek-write-test`, never directly |
-
-## Notes for the agent
-
-- Do not "improve" the install beyond these steps: no Homebrew services, no sudo, no SIP changes. Everything here is user-space and reversible (`rm -rf ~/Applications/MenuBarCalendar.app` + remove the login item uninstalls completely).
-- The user may not know what a menu bar, Gatekeeper, or a login item is. Explain actions in one short sentence each, and prefer doing to lecturing.
+1. Open the installed bundle by its full path. The app is ad-hoc signed and not notarized. If Gatekeeper blocks launch, stop and show the user [Apple's documented first-launch steps](https://support.apple.com/en-us/102445). Let the user decide whether to proceed in System Settings → Privacy & Security. Do not remove quarantine or change system security settings.
+2. The user decides whether to grant Calendar access in the macOS dialog. Without access the month grid still works, but events are unavailable.
+3. Click the date in the menu bar and confirm the month grid renders and today is highlighted when opening on today's date. If access was granted, confirm the agenda loads or shows an empty state without quoting or capturing event details. If the popover cannot be inspected, ask the user to confirm it rather than treating a running process as proof.
+4. Keep verification read-only. Do not run the EventKit write self-test on the user's calendar: cleanup can delete an existing event with the same test title.
+5. Offer a login item only if the user wants Fasti to start at login. Use System Settings → General → Login Items. Leave other system preferences alone.
