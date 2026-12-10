@@ -39,6 +39,13 @@ Clicking the clock in the macOS menu bar opens Notification Center — not a cal
   <img src="docs/events.png" width="260" alt="Day events">
 </p>
 
+## Install with an AI assistant (Claude, Codex, Kimi, DeepSeek, Qwen, …)
+
+Not into compiling things? Hand this repository to your AI assistant and ask it to deploy Fasti for you:
+
+- **[AGENTS.md](AGENTS.md)** — repo-level guidance for coding agents: architecture, build/test commands, and the macOS-specific gotchas encoded as conventions.
+- **[SKILL.md](SKILL.md)** — a self-contained `fasti-deploy` skill: the assistant checks prerequisites, installs the prebuilt release (or builds from source), handles Gatekeeper and the calendar permission, sets up autostart, and verifies the result. One prompt, zero terminal knowledge required.
+
 ## Install (release)
 
 1. Download `Fasti-1.0.0-macOS-arm64.zip` from [Releases](../../releases) and unzip it.
