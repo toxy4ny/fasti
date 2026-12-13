@@ -27,6 +27,7 @@ Clicking the clock in the macOS menu bar opens Notification Center — not a cal
 - **Day selection** — click any day to see its events
 - **Month navigation** — arrows and a `Today` button
 - **Menu-bar friendly** — monospaced digits, no Dock icon, remembers its position (`⌘`-drag it anywhere, it stays there across restarts)
+- **Icon or text display** — right-click the menu bar item to swap the date/time text for a clean calendar icon (and back); the choice persists. The right-click menu also has a proper **Quit** (requested in [#1](https://github.com/toxy4ny/fasti/issues/1))
 - **Zero dependencies** — pure Swift 6, SwiftUI + AppKit + EventKit, builds with Command Line Tools only (no Xcode required)
 
 ## Install with an AI assistant (Claude, Codex, Kimi, DeepSeek, Qwen, …)
@@ -51,6 +52,7 @@ Not into compiling things? Hand this repository to your AI assistant and ask it 
 | Action | Result |
 | --- | --- |
 | Click the date in the menu bar | Open/close the calendar popover |
+| Right-click the menu bar item | Menu: **«Show as icon»** display toggle, **«Quit»** |
 | `‹` / `›` | Previous / next month |
 | `Today` | Jump back to the current month and day |
 | Click a day | Select it — its events are listed below |
