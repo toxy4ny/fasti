@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasti — a proper calendar for the macOS menu bar</title>
+<meta name="description" content="Fasti: click the date in your macOS menu bar, get a full month view with your events. Free, open source, 250 KB, zero dependencies.">
+<style>
+  :root {
+    --bg: #16161a; --bg2: #1e1e23; --card: #232329;
+    --text: #f2f2f5; --muted: #a8a8ad; --accent: #0a84ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: linear-gradient(160deg, var(--bg2), var(--bg));
+    color: var(--text); min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 64px 24px 80px; }
+  .hero { text-align: center; margin-bottom: 56px; }
+  .hero img { width: 128px; height: 128px; border-radius: 28px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  h1 { font-size: 56px; font-weight: 700; letter-spacing: -1px; margin: 24px 0 8px; }
+  .tag { font-size: 21px; color: var(--muted); margin-bottom: 32px; }
+  .tag b { color: var(--text); font-weight: 600; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 13px 26px; border-radius: 12px; font-size: 16px; font-weight: 600;
+    text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff;
+    box-shadow: 0 6px 24px rgba(10,132,255,.35); }
+  .btn-ghost { background: var(--card); color: var(--text); border: 1px solid #34343c; }
+  .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin: 48px 0; }
+  .card { background: var(--card); border: 1px solid #2c2c34; border-radius: 16px; padding: 22px; }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .callout { background: linear-gradient(135deg, rgba(10,132,255,.14), rgba(10,132,255,.05));
+    border: 1px solid rgba(10,132,255,.35); border-radius: 16px; padding: 26px 28px; margin: 40px 0; }
+  .callout h2 { font-size: 20px; margin-bottom: 10px; }
+  .callout p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .callout code { background: rgba(0,0,0,.35); padding: 2px 7px; border-radius: 6px;
+    font-size: 13px; color: var(--text); }
+  h2.section { font-size: 26px; margin: 48px 0 20px; }
+  ol.steps { margin-left: 22px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+  ol.steps b { color: var(--text); }
+  code.inline { background: var(--card); border: 1px solid #34343c; padding: 2px 7px;
+    border-radius: 6px; font-size: 13px; color: var(--text); }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #2c2c34;
+    display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="icon.png" alt="Fasti icon">
+    <h1>Fasti</h1>
+    <p class="tag"><b>A proper calendar for the macOS menu bar.</b><br>
+    Click the date — get a full month view with your events. Like Windows and Linux always had.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/toxy4ny/fasti/releases/download/v1.1.0/fasti-1.1.0-macOS-arm64.zip">Download 1.1.0</a>
+      <a class="btn btn-ghost" href="https://github.com/toxy4ny/fasti">GitHub</a>
+    </div>
+    <p class="note">Apple Silicon · macOS 14+ · MIT · 250 KB · zero dependencies</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>🗓 Month view in one click</h3>
+      <p>A compact popover anchored to the menu bar. Today highlighted, arrows to navigate, one-tap return to today.</p></div>
+    <div class="card"><h3>🔵 Your events, built in</h3>
+      <p>Reads the system Calendar via EventKit — iCloud, Google, Exchange, whatever macOS already syncs. Dots mark busy days.</p></div>
+    <div class="card"><h3>➕ Add events inline</h3>
+      <p>Title, all-day toggle, start/end times — saved straight into your default calendar. No app switching.</p></div>
+    <div class="card"><h3>🌑 Icon or text display</h3>
+      <p>Right-click the menu bar item to swap date/time text for a clean calendar icon. Your choice is remembered.</p></div>
+    <div class="card"><h3>⌘ Drag it anywhere</h3>
+      <p>Place it wherever you like in the menu bar — the position persists across restarts. No Dock icon, monospaced digits.</p></div>
+    <div class="card"><h3>⚡️ No Xcode required</h3>
+      <p>Pure Swift 6, builds with plain Command Line Tools via a single <code class="inline">build.sh</code>. Ad-hoc signed release.</p></div>
+  </div>
+
+  <div class="callout">
+    <h2>🤖 Install it with your AI assistant</h2>
+    <p>Not into compiling things? Hand the repo to Claude, Codex, Kimi, DeepSeek or Qwen and say “deploy Fasti for me”. The repo ships <code>AGENTS.md</code> (architecture + build conventions) and <code>SKILL.md</code> (a full deployment skill: prerequisites, install, Gatekeeper, calendar permission, autostart, verification). One prompt, zero terminal knowledge required.</p>
+  </div>
+
+  <h2 class="section">Install</h2>
+  <ol class="steps">
+    <li><b>Download</b> the release zip and unzip it.</li>
+    <li>Move <b>MenuBarCalendar.app</b> to <code class="inline">/Applications</code>.</li>
+    <li><b>First launch:</b> right-click → Open (ad-hoc signed, so Gatekeeper warns once).</li>
+    <li>Allow <b>Calendar access</b> when macOS asks — events stay empty without it.</li>
+    <li>Optional autostart: System Settings → General → <b>Login Items</b> → add the app.</li>
+  </ol>
+
+  <h2 class="section">Why it exists</h2>
+  <p style="color: var(--muted); font-size: 15px; line-height: 1.7;">
+  Clicking the clock in macOS opens Notification Center — not a calendar. Since Big Sur the clock is a button, not a widget, and there is no supported way to change that. Fasti is the small, polite fix: a menu bar app that does exactly what Windows and Linux have done for decades. Named after <i>fasti</i>, the calendar registers of ancient Rome.
+  </p>
+
+  <footer>
+    <a href="https://github.com/toxy4ny/fasti">GitHub</a>
+    <a href="https://github.com/toxy4ny/fasti/releases">Releases</a>
+    <a href="https://gitlab.com/toxy4ny/fasti">GitLab mirror</a>
+    <a href="https://dev.to/toxy4ny/its-2026-and-macos-still-cant-show-a-calendar-when-you-click-the-clock-so-a-red-teamer-built-5fni">Story on DEV.to</a>
+    <a href="https://github.com/toxy4ny/fasti/blob/main/LICENSE">MIT License</a>
+  </footer>
+
+</div>
+</body>
+</html>
