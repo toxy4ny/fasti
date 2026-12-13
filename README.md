@@ -39,7 +39,7 @@ Not into compiling things? Hand this repository to your AI assistant and ask it 
 
 ## Install (release)
 
-1. Download the [Fasti 1.0.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.0.0/fasti-1.0.0-macOS-arm64.zip) and unzip it. The release build requires an Apple Silicon Mac running macOS 14 or later.
+1. Download the [Fasti 1.1.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.1.0/fasti-1.1.0-macOS-arm64.zip) and unzip it. The release build requires an Apple Silicon Mac running macOS 14 or later.
 2. Move `MenuBarCalendar.app` to `/Applications` (or `~/Applications`).
 3. The app is ad-hoc signed and not notarized. If Gatekeeper shows an alert on first launch, see [Apple’s guidance for opening apps safely](https://support.apple.com/en-us/102445).
 4. Allow Calendar access to view and add events. The month grid works without it.

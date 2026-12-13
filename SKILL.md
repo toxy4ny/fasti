@@ -13,10 +13,10 @@ Check `sw_vers -productVersion` and `uname -m`. Fasti requires macOS 14 or later
 
 ## Route A — prebuilt release (Apple Silicon)
 
-1. Download the [Fasti 1.0.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.0.0/fasti-1.0.0-macOS-arm64.zip) into a fresh staging directory. Use the uploaded app ZIP, not the generated source archive.
-2. Run `shasum -a 256 fasti-1.0.0-macOS-arm64.zip` in that directory. The [release asset](https://github.com/toxy4ny/fasti/releases/expanded_assets/v1.0.0) lists this SHA-256:
+1. Download the [Fasti 1.1.0 ZIP](https://github.com/toxy4ny/fasti/releases/download/v1.1.0/fasti-1.1.0-macOS-arm64.zip) into a fresh staging directory. Use the uploaded app ZIP, not the generated source archive.
+2. Run `shasum -a 256 fasti-1.1.0-macOS-arm64.zip` in that directory. The [release asset](https://github.com/toxy4ny/fasti/releases/expanded_assets/v1.1.0) lists this SHA-256:
 
-   `57e5a74d8b7495aac402a0f9a84bdb7cb0d222b475583fb649ecc593ab2db0ff`
+   `dd1a1d97f28aa6857ed43042a9f49fb8dd6aa2d171664d0942333c16dd962184`
 
    Stop if the digest does not match. A match verifies the download against the published asset; it does not mean the app is notarized.
 3. Extract the ZIP in the staging directory and confirm it contains `MenuBarCalendar.app`. Install it in `~/Applications`. If a copy already exists, confirm the replacement with the user and retain the working copy until the new bundle is staged and verified.
